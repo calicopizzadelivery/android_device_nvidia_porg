@@ -16,5 +16,12 @@
 # same partition as the binary. The generator requires the name to carry the
 # partition prefix, and bionic resolves it from /system_ext/etc/passwd as
 # "system_ext_airplay".
+#
+# RAIL 17: nothing claims this uid today. The AirPlay receiver became an
+# ordinary app in September (AirPlayReceiver, hosting BearPortExpress over
+# JNI) and runs as its app uid. The AID is kept rather than removed because a
+# device flashed before that change may still own files as 7500, and reusing
+# or dropping a uid underneath existing files is how you get a system that
+# only misbehaves on upgrade. It costs nothing to leave.
 [AID_SYSTEM_EXT_AIRPLAY]
 value: 7500
