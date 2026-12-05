@@ -30,4 +30,13 @@ DEVICE_PACKAGE_OVERLAYS += \
 # dream to show.
 $(call inherit-product-if-exists, vendor/jetson-tv/jetson-tv.mk)
 
+# RTL8822CE. NVIDIA build its driver with CONFIG_HEXFILE_CHANNEL_PLAN, so it
+# will not probe without /vendor/firmware/rtl8822_setting.bin (channel plan and
+# power limits); the card enumerates and no wlan0 ever appears. The same
+# package carries the Bluetooth half's rtl8822cu_fw and rtl8822cu_config.
+# All three come from the L4T r32 driver package that extract already unpacks,
+# and tegra-common has the makefile -- nothing in the foster/porg chain
+# included it, because SHIELD only ever shipped Broadcom radios.
+$(call inherit-product, device/nvidia/tegra-common/vendor/r32/realtek/rtl8822ce.mk)
+
 $(call inherit-product, device/nvidia/foster/device.mk)
