@@ -1,0 +1,8 @@
+# vendor.jetsontv.wifi.card: set by wifi_loader.sh for a wireless card that
+# needs an init action of its own, and read by init's triggers. Only the
+# QCA6174 branch sets it today, to qca6174; unset does not mean no card was
+# found, and another card needs its own setprop before a trigger on it can
+# fire. The QCA6174's use: its Killer 1535 Bluetooth controller mangles the
+# opcode of a reply to one of Android's vendor commands, so init.comms.rc
+# keeps the Bluetooth stack off that controller's vendor commands.
+vendor_internal_prop(vendor_jetsontv_wifi_prop)

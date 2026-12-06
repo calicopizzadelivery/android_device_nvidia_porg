@@ -27,3 +27,10 @@ allow wifi_loader vendor_file:system module_load;
 # lsmod, which the Intel branch uses to see whether the Cypress stack is
 # squatting on cfg80211's symbols before it unloads it.
 allow wifi_loader proc_modules:file r_file_perms;
+
+# Let it set vendor.jetsontv.wifi.card (property.te), which the QCA6174 branch
+# sets so that init.comms.rc can turn the Bluetooth stack's vendor capabilities
+# off. That switch, bluetooth.core.le.vendor_capabilities.enabled, is a
+# system_vendor_config_prop: only init and vendor_init may set it, and commands
+# in a /vendor .rc run as vendor_init, so the loader cannot set it itself.
+set_prop(wifi_loader, vendor_jetsontv_wifi_prop)
